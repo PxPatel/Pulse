@@ -1,33 +1,93 @@
-This is a [Plasmo extension](https://docs.plasmo.com/) project bootstrapped with [`plasmo init`](https://www.npmjs.com/package/plasmo).
+# Pulse 📊
 
-## Getting Started
+A Chrome extension that tracks changes in your Webull portfolio between visits, showing you exactly which positions moved and by how much.
 
-First, run the development server:
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
+![Plasmo](https://img.shields.io/badge/Plasmo-Framework-blue)
+
+## What It Does
+
+- 🔍 **Automatic Tracking**: Captures your portfolio snapshot every time you visit Webull
+- 📈 **Delta Calculation**: Shows price changes for each position since your last check
+- ⏱️ **Smart Cooldown**: 2-minute cooldown prevents excessive scraping
+- 🎨 **Clean UI**: Color-coded gains (green) and losses (red) in popup
+
+## Quick Start
+
+### Prerequisites
+
+- Node.js 16+
+- Chrome browser
+
+### Installation
+
+1. Clone the repo
 
 ```bash
-pnpm dev
-# or
-npm run dev
+git clone github.com/pxpatel/pulse
+cd pulse
 ```
 
-Open your browser and load the appropriate development build. For example, if you are developing for the chrome browser, using manifest v3, use: `build/chrome-mv3-dev`.
-
-You can start editing the popup by modifying `popup.tsx`. It should auto-update as you make changes. To add an options page, simply add a `options.tsx` file to the root of the project, with a react component default exported. Likewise to add a content page, add a `content.ts` file to the root of the project, importing some module and do some logic, then reload the extension on your browser.
-
-For further guidance, [visit our Documentation](https://docs.plasmo.com/)
-
-## Making production build
-
-Run the following:
+2. Install dependencies
 
 ```bash
-pnpm build
+npm install
 # or
+pnpm install
+```
+
+3. Build the extension
+
+```bash
 npm run build
+# or
+pnpm build
 ```
 
-This should create a production bundle for your extension, ready to be zipped and published to the stores.
+4. Load in Chrome
+   - Open `chrome://extensions/`
+   - Enable "Developer mode"
+   - Click "Load unpacked"
+   - Select the `build/chrome-mv3-prod` folder
 
-## Submit to the webstores
+### Usage
 
-The easiest way to deploy your Plasmo extension is to use the built-in [bpp](https://bpp.browser.market) GitHub action. Prior to using this action however, make sure to build your extension and upload the first version to the store to establish the basic credentials. Then, simply follow [this setup instruction](https://docs.plasmo.com/framework/workflows/submit) and you should be on your way for automated submission!
+1. Visit your Webull portfolio at `https://app.webull.com/account`
+2. Extension automatically captures your positions
+3. Click the extension icon to see changes since your last visit
+
+## Tech Stack
+
+- **Framework**: [Plasmo](https://www.plasmo.com/) - Modern Chrome extension framework
+- **Language**: TypeScript
+- **UI**: React
+- **Storage**: Chrome Storage API
+- **Target**: Webull web platform
+
+## Features
+
+- ✅ Scrapes portfolio data from Webull DOM
+- ✅ Stores snapshots in local Chrome storage
+- ✅ Calculates position-level deltas
+- ✅ Visual popup showing changes
+- ✅ Cooldown mechanism (2 min default)
+- ✅ Runs on tab visibility change
+
+## Development
+
+```bash
+# Run in development mode (hot reload)
+pnpm dev
+
+# Build for production
+pnpm build
+```
+
+## License
+
+MIT
+
+---
+
+**Note**: This extension is for personal use. Not affiliated with Webull.
